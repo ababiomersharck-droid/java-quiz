@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Java Lab Revision: MCQ Practice</title>
+<style>
+:root{color-scheme:light;--bg:#f5f6f8;--card:#fff;--tx:#1b1f24;--mu:#5b6573;--ac:#2f6fed;--ok:#1a7f4b;--okb:#e1f4e8;--no:#b3261e;--nob:#fde8e7;--bd:#d6dce4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#14171b;--card:#1d2127;--tx:#e8ebef;--mu:#9aa5b3;--ac:#6b9bff;--ok:#5fd394;--okb:#16301f;--no:#ff8a80;--nob:#3a1d1b;--bd:#323944}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#14171b;--card:#1d2127;--tx:#e8ebef;--mu:#9aa5b3;--ac:#6b9bff;--ok:#5fd394;--okb:#16301f;--no:#ff8a80;--nob:#3a1d1b;--bd:#323944}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.5rem;margin:.2em 0}h2{font-size:1.15rem;line-height:1.4;margin:.8em 0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin:12px 0}
+.mu{color:var(--mu);font-size:.9rem}
+button{font:inherit;color:var(--tx);cursor:pointer}
+.big{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin:8px 0}
+.big:hover{border-color:var(--ac)}.big b{display:block}
+.pri{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:11px 20px}
+.pri:disabled{opacity:.45;cursor:default}
+.top{display:flex;justify-content:space-between;gap:8px;font-size:.9rem;color:var(--mu)}
+.bar{height:6px;background:var(--bd);border-radius:3px;margin:8px 0}.bar i{display:block;height:100%;background:var(--ac);border-radius:3px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin:8px 0}
+.opt.sel{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.opt.ok{background:var(--okb);border-color:var(--ok)}.opt.no{background:var(--nob);border-color:var(--no)}
+.ex{background:var(--card);border-left:4px solid var(--ac);padding:10px 12px;border-radius:6px}
+.nav{margin-top:14px;text-align:right}
+.score{font-size:2.6rem;font-weight:700;margin:0}
+.rev{border-top:1px solid var(--bd);padding-top:10px;margin-top:10px}
+.g{color:var(--ok)}.r{color:var(--no)}
+</style></head><body><main id="app"></main>
+<script>
+const T={J:"Java Basics (Ch 1 to 3)",H:"PHP 8.4",E:"Encapsulation",I:"Inheritance",P:"Polymorphism",G:"Git and GitHub"};
+const B=[];
+function add(t,q,c,w,e){w=[...new Set(w.map(String))].filter(x=>x!==String(c)).slice(0,3);B.push({t,q,c:String(c),o:[String(c),...w],e:e||""})}
+
+// ---------- Written questions ----------
+add("E","What does encapsulation mean?","Hiding fields as private and exposing them only through controlled methods",["Creating many objects from one class","Putting all classes in one file","Letting a subclass reuse a parent class"]);
+add("E","Which keyword makes a field accessible only inside its own class?","private",["public","static","abstract"]);
+add("E","Why did the Vehicle class have no setter for serviceCost?","So the cost can only change through rule-checked methods like addServiceCost()",["Java does not allow setters for double fields","Setters make programs slower","Because serviceCost is static"]);
+add("E","What is the job of a getter?","Return the value of a private field",["Change a private field","Create a new object","Delete an object"]);
+add("E","A new Vehicle is registered. What is serviceCompleted at the start?","true",["false","null","0"],"A new vehicle has no active service, so the service counts as completed.");
+add("E","What does startService() do in Vehicle?","Resets the cost to 0 and marks the service as not completed",["Adds 100 to the cost","Deletes the vehicle","Marks the service as completed"]);
+add("E","addServiceCost(-50) is called on a vehicle with an active service. What happens?","It returns false and the cost is unchanged",["The cost goes down by 50","An error stops the program","The cost resets to 0"]);
+add("E","completeService() is called on a vehicle that has no active service. It returns:","false",["true","null","An exception is always thrown"]);
+add("E","What does the final keyword on a field (private final String vehicleId) mean?","It can be assigned only once",["It can never be read","It is shared by all objects","It becomes public"]);
+add("E","What does this refer to inside a constructor?","The object currently being created",["The parent class","The main method","The previous object"]);
+add("E","ServiceCentre changes a vehicle by calling Vehicle's public methods. Why?","Fields are private, so direct access is not allowed",["Public methods are faster","Java requires it for ArrayLists","Fields cannot be read at all"]);
+add("E","findVehicle(id) returns what when no vehicle has that ID?","null",["0","An empty String","A new Vehicle"]);
+add("E","Why is the ArrayList<Vehicle> inside ServiceCentre private?","So outside code cannot add or remove vehicles without the rules",["Because ArrayList needs it","To save memory","Private lists sort faster"]);
+add("E","Which method lets you print an object in a readable way when passed to System.out.println?","toString()",["print()","display()","getString()"]);
+add("E","What does String.format(\"%.2f\", 5.5) produce?","5.50",["5.5","5.500","6"]);
+add("E","registerVehicle() is given a vehicle whose ID already exists. What should happen?","It is rejected and false is returned",["It replaces the old vehicle","Two vehicles share the ID","The program crashes"]);
+add("E","calculateTotalServiceRevenue() works by:","Looping through vehicles and adding each getServiceCost()",["Reading a public total field","Multiplying vehicles by 100","Using only the last vehicle"]);
+add("E","Which is a real benefit of encapsulation?","Invalid data can be blocked before it is stored",["Programs run twice as fast","No constructors are needed","Fields can be changed from anywhere"]);
+add("E","What is a constructor?","A special method that runs when an object is created",["A method that deletes objects","A private field","A type of loop"]);
+add("E","A constructor has the same name as:","The class",["The package","The main method","Its first parameter"]);
+add("I","Which keyword creates an inheritance relationship?","extends",["implements","inherits","super"]);
+add("I","Where must super(...) appear in a subclass constructor?","As the first statement",["As the last statement","Inside a loop","Anywhere"]);
+add("I","Course has private fields. How does PracticalCourse read creditHours?","Through the getter getCreditHours()",["Directly as creditHours","Using this.private","It cannot read it at all"]);
+add("I","What does @Override do?","Tells the compiler this method replaces a parent method, so it checks it",["Makes the method private","Deletes the parent method","Makes the method static"]);
+add("I","Why does the Course constructor throw IllegalArgumentException for creditHours of 0?","So an invalid course object is never created",["To make the program faster","To print a message only","To change creditHours to 1"]);
+add("I","What does super.displayCourseDetails() do inside PracticalCourse?","Runs the parent version first, then the subclass adds its own lines",["Calls itself forever","Skips the parent version","Creates a new Course"]);
+add("I","PracticalCourse extends Course. This is an example of which relationship?","is-a",["has-a","uses-a","part-of"]);
+add("I","Which class contains calculateTotalWeeklyHours()?","PracticalCourse only",["Course","TheoreticalCourse","Every class"]);
+add("I","Course c = new PracticalCourse(...); Is this allowed?","Yes, a parent reference can hold a subclass object",["No, types must match exactly","Only if Course is abstract","Only inside main"]);
+add("I","Using the reference above, can c call calculateTotalWeeklyHours() directly?","No, it causes a compile error because Course does not have that method",["Yes, always","Yes, but only at runtime","Only if it is final"]);
+add("I","Does Java allow a class to extend two classes?","No, a class can extend only one class",["Yes, any number","Yes, up to three","Only abstract classes can"]);
+add("I","Are constructors inherited by subclasses?","No, each class writes its own constructor",["Yes, automatically","Only public ones","Only the default one"]);
+add("I","Can a subclass directly access a private field of its parent?","No",["Yes","Only in the constructor","Only if the field is double"]);
+add("I","Which class sits at the top of every Java class hierarchy?","Object",["Main","Class","Base"]);
+add("I","What happens if new Course(\"X\",\"Y\",0,\"Z\") throws an exception inside try with a catch block?","The catch block runs and the object is not created",["The object is created with 0 hours","The program always stops","The catch block is skipped"]);
+add("I","calculateCourseLoad() is defined only in Course but PracticalCourse can call it. Why?","It is inherited",["It is copied by the compiler","It is static","Both classes define it"]);
+add("I","In PracticalCourse, calculateTotalWeeklyHours() = ?","calculateCourseLoad() + laboratoryHours",["creditHours + laboratoryHours","laboratoryHours * 2","calculateCourseLoad() * laboratoryHours"]);
+add("P","What does polymorphism mean?","One method call can behave differently depending on the actual object",["A class can have only one object","Fields are hidden from other classes","A class has many constructors"]);
+add("P","Can you create an object directly from an abstract class?","No",["Yes","Only with new Object()","Only if it has a constructor"]);
+add("P","What does an abstract method look like?","It has a signature but no body",["It has a body and is private","It is always static","It has a body and is final"]);
+add("P","A concrete subclass of an abstract class must:","Implement every abstract method",["Be declared abstract","Delete the parent","Make all methods static"]);
+add("P","Runtime polymorphism is achieved through:","Method overriding",["Method overloading","Static fields","Constructors"]);
+add("P","What can protected members be accessed by?","The same package and subclasses",["Only the same class","Everyone","Only static methods"]);
+add("P","Assessment a = new ExaminationAssessment(...); a.calculateFinalScore() runs whose version?","ExaminationAssessment version",["Assessment version, which has no body","ProjectAssessment version","None, it fails"]);
+add("P","An ArrayList<Assessment> can hold:","Examination, Project and Practical assessments together",["Only Assessment objects exactly","Only one subclass","Only Strings"]);
+add("P","Overriding means:","A subclass gives its own body to a method with the same signature",["Two methods in one class with different parameters","Hiding a field","Making a method private"]);
+add("P","Which keyword stops a method from being overridden?","final",["static","private abstract","super"]);
+add("P","Dynamic binding means the method version is chosen:","At runtime based on the real object",["At compile time","When the file is saved","By the package name"]);
+add("P","Can an abstract class have a constructor?","Yes, and subclasses call it with super(...)",["No","Only if it has no fields","Only if it is public static"]);
+add("P","Can an abstract class contain normal (non-abstract) methods?","Yes, like displayAssessmentDetails()",["No, never","Only getters","Only static ones"]);
+add("P","Which is compile-time polymorphism?","Method overloading",["Method overriding","Abstract classes","Exceptions"]);
+add("P","checkScore() in Assessment is declared protected static. How can the subclasses use it?","They call it directly, since they inherit access",["They cannot use it","They must create an Assessment first","Only AssessmentManager can use it"]);
+add("P","Why did the subclasses validate scores in the constructor?","To stop objects with out-of-range scores from existing",["To speed up calculateFinalScore()","Because abstract classes require it","To change the maximum"]);
+add("G","What does git add do?","Stages changes so they are included in the next commit",["Uploads files to GitHub","Deletes files","Creates a new branch"]);
+add("G","What does git commit do?","Saves a snapshot of the staged changes locally",["Uploads to GitHub","Downloads the repo","Starts the program"]);
+add("G","What does git push origin main do?","Sends your local commits to the main branch on GitHub",["Downloads new commits","Creates a repository","Stages all files"]);
+add("G","What does git clone do?","Copies a remote repository to your computer",["Deletes a repository","Saves a commit","Runs your code"]);
+add("G","Which command shows which files are changed or staged?","git status",["git log","git remote","git clone"]);
+add("G","Which command lists commits in a short form?","git log --oneline",["git status --short","git push --list","git commit -l"]);
+add("G","Why should .idea/ and out/ not be committed?","They hold IDE settings and compiled files, not your source code",["They are too small","Git cannot store folders","They are required to stay hidden by Java"]);
+add("G","What does git remote -v show?","The URLs of the connected remote repositories",["Your Java version","Your last commit message","Unsaved files"]);
+add("G","What does git pull do?","Fetches changes from the remote and merges them",["Uploads your commits","Deletes the last commit","Stages all files"]);
+add("G","In origin/main, what is origin?","The default name for the remote repository",["The first commit","The local branch","The username"]);
+add("G","Why is git add . risky in this lab?","It can stage .idea/ and out/ by accident",["It deletes your code","It only works once","It pushes automatically"]);
+add("G","git status says: Your branch is ahead of origin/main by 1 commit. What does that mean?","You committed locally but have not pushed yet",["GitHub has newer work than you","Your code has errors","Your commit failed"]);
+add("G","The correct order for saving work to GitHub is:","add, commit, push",["push, add, commit","commit, push, add","clone, push, add"]);
+
+// ---------- Java basics (Chapters 1 to 3) ----------
+add("J","Which of these is a primitive type in Java?","int",["String","ArrayList","Scanner"]);
+add("J","What is the value of 7 / 2 when both are int?","3",["3.5","4","3.0"],"Integer division drops the decimal part.");
+add("J","What is the value of 7 / 2.0 ?","3.5",["3","4","3.0"],"One double makes the whole division a double.");
+add("J","What is 7 % 3 ?","1",["2","0","2.33"],"% gives the remainder.");
+add("J","What is the value of 2 + 3 * 4 ?","14",["20","24","9"],"Multiplication has higher precedence than addition.");
+add("J","With a = 0, what happens when (a != 0 && 10 / a > 1) is evaluated?","It is false and no error occurs",["ArithmeticException is thrown","It is true","Compile error"],"Short-circuit &&: when the left side is false, the right side is skipped.");
+add("J","In (true || check()), what happens to check()?","It is not called",["It is called first","It is always called","It causes an error"],"Short-circuit ||: when the left side is true, the right side is skipped.");
+add("J","To compare the text of two Strings, you should use:","s1.equals(s2)",["s1 == s2","s1 = s2","s1.same(s2)"],"== compares references, equals compares content.");
+add("J","A class is best described as:","A blueprint from which objects are created",["A single running object","A variable type for numbers","A method with parameters"]);
+add("J","An object is:","An instance of a class",["A copy of a method","A type of loop","A file name"]);
+add("J","A local variable exists:","Only inside the method or block where it is declared",["For the whole program","Inside every object","Only in main"]);
+add("J","Which parts make up a method signature?","Method name and parameter types",["Return type and access modifier","Only the method name","Body and return type"]);
+add("J","Method overloading means:","Several methods with the same name but different parameter lists",["A subclass replacing a parent method","A method calling itself","A method with no body"]);
+add("J","A method declared void:","Returns nothing",["Returns 0","Returns null","Cannot have parameters"]);
+add("J","An accessor method:","Returns the value of a field",["Changes a field","Creates an object","Deletes a field"]);
+add("J","A mutator method:","Changes the value of a field",["Only prints a field","Creates a class","Has no parameters"]);
+add("J","What is the return type of a constructor?","It has none, not even void",["void","int","The class name"]);
+add("J","What is the default value of an int field?","0",["null","1","undefined"]);
+add("J","What is the default value of an object field such as String?","null",["empty string","0","false"]);
+add("J","A parameter and an argument differ because:","The parameter is in the method definition, the argument is the value passed in",["They are the same thing","The argument is in the definition","Parameters are only for constructors"]);
+add("J","Two variables hold references to the same object. Changing the object through one variable:","Is visible through the other",["Is invisible to the other","Creates a copy","Causes an error"]);
+add("J","In a method, this.name = name; uses this to:","Tell the field apart from the parameter with the same name",["Create a new object","Call the parent class","Make name final"]);
+add("J","An internal method call is one that:","Calls a method of the same class without an object name",["Calls a private field","Uses a dot and another object","Runs inside main only"]);
+add("J","A class diagram shows:","The classes and how they relate (static structure)",["Objects at one moment of execution","Every line of code","Only the main method"]);
+add("J","An object diagram shows:","The objects and their field values at one moment",["The inheritance tree only","All methods of all classes","The compile steps"]);
+add("J","Abstraction means:","Ignoring detail to focus on the big picture",["Hiding a class from the compiler","Copying code between classes","Making fields public"]);
+add("J","Modularity means:","Dividing a problem into well-defined parts that cooperate",["Writing everything in one class","Using only static methods","Avoiding objects"]);
+add("J","Which line gives a compile error?","int x = \"5\";",["int x = 5;","double d = 5;","long l = 5;"]);
+add("J","After int x = 10; x += 5; x++; what is x?","16",["15","17","10"]);
+add("J","The tool that compiles Java source into bytecode is:","javac",["java","jvm","git"]);
+add("J","Java bytecode is executed by:","The JVM",["The compiler","GitHub","The IDE editor"]);
+add("J","What does int sum = 0; for (int i = 1; i <= 4; i++) sum += i; leave in sum?","10",["4","24","6"]);
+add("J","For String s = \"Java\"; what is s.length()?","4",["3","5","0"]);
+add("J","What is the index of the first element of an ArrayList?","0",["1","-1","size()"]);
+
+// ---------- PHP 8.4 ----------
+add("H","A PHP variable name starts with:","$",["@","#","var"]);
+add("H","PHP code opens with:","<?php",["<php>","<?java","<script php>"]);
+add("H","Which operator joins two strings in PHP?",". (dot)",["+","&","->"]);
+add("H","How do you access a property of an object in PHP?","$obj->name",["$obj.name","$obj::name","obj->name"]);
+add("H","How do you access a class constant or static member?","ClassName::NAME",["ClassName->NAME","ClassName.NAME","$ClassName:NAME"]);
+add("H","What is the constructor method called in a PHP class?","__construct",["construct","Same name as the class","__init__"]);
+add("H","Inside a PHP class method, the current object is referred to as:","$this",["this","self.this","$self"]);
+add("H","Which keyword makes a PHP class inherit from another?","extends",["inherits","implements","uses"]);
+add("H","How does a child class call its parent constructor?","parent::__construct(...)",["super(...)","base(...)","$parent->__construct()"]);
+add("H","Which are the PHP visibility modifiers?","public, protected, private",["open, closed, hidden","public, internal, local","global, local, static"]);
+add("H","What does constructor promotion do in PHP 8: __construct(private string $name)?","Declares the property and assigns it in one step",["Makes the class abstract","Creates a global variable","Makes the constructor static"]);
+add("H","In PHP, what does $a === $b check?","Same value and same type",["Same value only","Same memory address only","Same variable name"]);
+add("H","What does var_dump(\"5\" == 5) show?","bool(true)",["bool(false)","int(5)","string(1) \"5\""],"== converts types before comparing; === would give false.");
+add("H","What does var_dump(\"5\" === 5) show?","bool(false)",["bool(true)","int(5)","NULL"]);
+add("H","Which is a valid PHP array?","$a = [1, 2, 3];",["$a = (1; 2; 3);","array a = {1, 2, 3};","$a = <1, 2, 3>;"]);
+add("H","An associative array in PHP stores:","Key and value pairs",["Only numbers","Only one type of key, int","Only objects"]);
+add("H","Which loop goes through every element of an array?","foreach ($items as $item)",["for each item in $items","loop ($items)","while ($items)"]);
+add("H","count($arr) returns:","The number of elements",["The last element","The sum of elements","The first key"]);
+add("H","A class implements an interface using:","implements",["extends","uses","imports"]);
+add("H","An abstract class in PHP:","Cannot be instantiated directly",["Cannot have methods","Must be final","Can only have static methods"]);
+add("H","How many parent classes can a PHP class extend?","One",["Two","Any number","None"]);
+add("H","What is a trait used for?","Reusing methods across several unrelated classes",["Creating a database table","Declaring a constant","Making a class final"]);
+add("H","A readonly property:","Can be set once and not changed afterwards",["Cannot be read","Is always static","Is private to the file"]);
+add("H","A static property is:","Shared by all objects of the class",["Copied into every object","Always private","Only readable"]);
+add("H","How do you create an object of class Vehicle in PHP?","$v = new Vehicle(\"V1\");",["$v = Vehicle(\"V1\");","$v = create Vehicle(\"V1\");","Vehicle $v = new(\"V1\");"]);
+add("H","Which structure handles exceptions in PHP?","try { } catch (Exception $e) { }",["try { } except { }","if error { }","handle { } on error { }"]);
+add("H","Which statement raises an exception?","throw new InvalidArgumentException(\"msg\");",["raise InvalidArgumentException(\"msg\");","error(\"msg\");","return Exception(\"msg\");"]);
+add("H","What does isset($x) return?","true if $x exists and is not null",["true if $x is zero","true if $x is a string","The value of $x"]);
+add("H","Which keyword defines a function in PHP?","function",["def","func","fn only"]);
+add("H","strlen(\"Java\") returns:","4",["3","5","\"Java\""]);
+add("H","PHP is mainly:","A server-side scripting language",["A compiled desktop language","A styling language","A database engine"]);
+add("H","After $a = 10; $a .= \"5\"; what is $a?","\"105\"",["15","\"15\"","105 as a number only"],".= appends text to the variable.");
+add("H","What does $x ?? \"none\" do?","Gives $x unless it is null or unset, otherwise \"none\"",["Always gives \"none\"","Checks if $x is zero","Concatenates both"]);
+add("H","The __toString() magic method is called when:","The object is used as a string",["The object is created","The object is deleted","A property is read"]);
+add("H","What does $obj instanceof Course check?","Whether $obj is an object of Course or a subclass",["Whether $obj is null","Whether Course has a constructor","Whether $obj is a string"]);
+add("H","With $name = \"Ama\"; what does echo \"Hi $name\"; print?","Hi Ama",["Hi $name","Hi","Error"],"Double-quoted strings replace variables with their values.");
+add("H","With $name = \"Ama\"; what does echo 'Hi $name'; print?","Hi $name",["Hi Ama","Hi","Error"],"Single-quoted strings do not interpolate variables.");
+add("H","Which is a valid typed PHP function header?","function add(int $a, int $b): int",["int function add(int a, int b)","function add(a: int, b: int)","def add(int $a, int $b): int"]);
+add("H","How is PHP different from Java regarding overloading by parameter list?","PHP does not allow two methods with the same name in one class",["PHP allows it exactly like Java","PHP allows it only for constructors","PHP allows it with the overload keyword"]);
+add("H","Which is NOT a PHP comment style?","<!-- comment -->",["// comment","# comment","/* comment */"]);
+
+// ---------- Calculation and code-trace questions (generated) ----------
+const r2=n=>Math.round(n*100)/100;
+for(let ch=1;ch<=10;ch++)add("I","A Course has creditHours = "+ch+". What does calculateCourseLoad() return?",ch*2,[ch,ch*3,ch+2],"Course load = credit hours x 2.");
+for(let ch=1;ch<=6;ch++)for(let lab=1;lab<=6;lab++)add("I","A PracticalCourse has creditHours = "+ch+" and laboratoryHours = "+lab+". What does calculateTotalWeeklyHours() return?",ch*2+lab,[ch+lab,ch*2,(ch+lab)*2],"Weekly hours = (credit hours x 2) + lab hours.");
+for(const a of [10,15,20,25,28,30])for(const e of [30,40,50,60,65,70])add("P","ExaminationAssessment: assignment = "+a+", examination = "+e+". What is calculateFinalScore()?",a+e,[a+e+10,a+e-10,e],"Final score = assignment + examination.");
+for(const p of [20,30,40,45,50])for(const s of [10,25,35,45,50])add("P","ProjectAssessment: project = "+p+", presentation = "+s+". What is calculateFinalScore()?",p+s,[p+s+5,p+s-5,p*s/10],"Final score = project + presentation.");
+for(const l of [30,40,50,55,60])for(const x of [15,25,30,35,40])add("P","PracticalAssessment: lab = "+l+", practical exam = "+x+". What is calculateFinalScore()?",l+x,[l+x+10,l+x-5,l],"Final score = lab + practical exam.");
+for(const f of [["assignmentScore",30],["examinationScore",70],["projectScore",50],["presentationScore",50],["labScore",60],["practicalExamScore",40]])
+  for(const v of [-5,0,Math.floor(f[1]/2),f[1],f[1]+1,f[1]+10]){
+    const ok=v>=0&&v<=f[1];
+    add("P","The maximum for "+f[0]+" is "+f[1]+". A student is given "+v+". What happens in the constructor?",ok?"The score is accepted":"IllegalArgumentException is thrown and the object is not created",ok?["It is rejected","It is capped at "+f[1],"It is set to 0"]:["The score is accepted","It is capped at "+f[1],"It is set to 0"],"Valid range is 0 to the maximum, inclusive.");}
+for(const am of [-20,0,50,120.5])for(const act of [true,false]){
+  const ok=am>0&&act;
+  add("E","A vehicle "+(act?"has an active service":"has no active service")+". addServiceCost("+am+") is called. What does it return?",String(ok),[String(!ok)],"It must be greater than 0 AND the service must be active.");}
+for(const a of [100,150,200,250])for(const b of [50,75,125])for(const c of [0,300,40])add("E","Three vehicles have service costs "+a+", "+b+" and "+c+". What does calculateTotalServiceRevenue() return?",a+b+c,[a+b,a+b+c+50,a*b],"It adds getServiceCost() of every vehicle.");
+for(const s of [50,55,60,65,69,70,71,72,75,80,90,100])add("P","A student has a final score of "+s+". Is this student listed under scores of at least 70?",s>=70?"Yes":"No",s>=70?["No"]:["Yes"],"The condition is >= 70, so 70 is included.");
+for(const t of [[60,70,80],[50,65,95],[40,55,85],[70,75,80],[45,60,90],[30,70,50],[85,55,75],[90,60,60],[35,65,100],[55,45,80],[72,68,40],[88,52,70]]){
+  const sum=t[0]+t[1]+t[2];
+  add("P","Three students have final scores "+t.join(", ")+". What is the average?",r2(sum/3).toFixed(2),[r2(sum/2).toFixed(2),String(sum),r2(sum/4).toFixed(2)],"Average = total / number of students.");}
+
+//UI
+const app=document.getElementById("app");let S=null,timer=null;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let best=null;try{best=localStorage.getItem("bestMock")}catch(e){}
+function home(){clearInterval(timer);
+  const cnt=t=>B.filter(q=>q.t===t).length;
+  app.innerHTML=`<h1>Java Lab Revision: MCQ Practice</h1><p class="mu">Covers Java basics (Chapters 1 to 3), PHP 8.4, your two labs (Encapsulation, Inheritance and Polymorphism) and Git. ${B.length} questions in the bank.</p>
+  <div class="card"><b>Mock IA: 30 questions</b><p class="mu">Weighted towards Java basics and PHP, then the lab topics, with answers shown at the end, like the real test.${best?" Best score: "+best+"/30.":""}</p><button class="pri" data-m="mock">Start mock IA</button></div>
+  <div class="card"><b>Practise by topic</b><p class="mu">You see the right answer straight after each question.</p>
+  ${Object.keys(T).map(t=>`<button class="big" data-t="${t}"><b>${T[t]}</b><span class="mu">${cnt(t)} questions, 20 per round</span></button>`).join("")}
+  <button class="big" data-t="ALL"><b>Everything, shuffled</b><span class="mu">All ${B.length} questions, 50 per round</span></button></div>`}
+function start(mode,topic,n){const p=sh(topic&&topic!=="ALL"?B.filter(q=>q.t===topic):B).slice(0,n);
+  S={mode,i:0,t0:Date.now(),qs:p.map(q=>({...q,o:sh(q.o)})),ans:[]};quiz()}
+function startMock(){const w={J:8,H:10,E:4,I:3,P:3,G:2};let p=[];for(const t in w)p=p.concat(sh(B.filter(q=>q.t===t)).slice(0,w[t]));
+  S={mode:"mock",i:0,t0:Date.now(),qs:sh(p).map(q=>({...q,o:sh(q.o)})),ans:[]};quiz()}
+function quiz(){clearInterval(timer);const q=S.qs[S.i],a=S.ans[S.i],fb=S.mode!=="mock"&&a!==undefined;
+  app.innerHTML=`<div class="top"><span>${T[q.t]}</span><span>${S.i+1} / ${S.qs.length}</span><span id="tm"></span></div><div class="bar"><i style="width:${S.i/S.qs.length*100}%"></i></div><h2>${esc(q.q)}</h2>`+
+  q.o.map((o,k)=>{let c="opt";if(fb){if(o===q.c)c+=" ok";else if(o===a)c+=" no"}else if(o===a)c+=" sel";return `<button class="${c}" data-k="${k}" ${fb?"disabled":""}>${esc(o)}</button>`}).join("")+
+  (fb&&q.e?`<p class="ex">${esc(q.e)}</p>`:"")+`<div class="nav"><button class="pri" id="nx" ${a===undefined?"disabled":""}>${S.i+1===S.qs.length?"Finish":"Next"}</button></div>`;
+  const tick=()=>{const s=(Date.now()-S.t0)/1000|0,el=document.getElementById("tm");if(el)el.textContent=(s/60|0)+":"+String(s%60).padStart(2,"0")};tick();timer=setInterval(tick,1000)}
+function result(){clearInterval(timer);const n=S.qs.length,wrong=S.qs.filter((q,i)=>S.ans[i]!==q.c),sc=n-wrong.length,pc=Math.round(sc/n*100);
+  if(S.mode==="mock"){try{if(!best||sc>+best){localStorage.setItem("bestMock",sc);best=sc}}catch(e){}}
+  const msg=pc>=80?"Strong. You are ready for the IA.":pc>=60?"Getting there. Review the questions you missed.":"Keep practising by topic, then try again.";
+  app.innerHTML=`<h1>Results</h1><div class="card"><p class="score">${sc} / ${n}</p><p>${pc}%. ${msg}</p></div>`+
+  (wrong.length?`<h2>Review (${wrong.length} to learn from)</h2>`+wrong.map(q=>{const y=S.ans[S.qs.indexOf(q)];return `<div class="card rev"><b>${esc(q.q)}</b><p class="r">Your answer: ${y===undefined?"(none)":esc(y)}</p><p class="g">Correct: ${esc(q.c)}</p>${q.e?`<p class="mu">${esc(q.e)}</p>`:""}</div>`}).join(""):`<p>Perfect score, nothing to review.</p>`)+
+  `<div class="nav"><button class="pri" data-h="1">Back to start</button></div>`}
+app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.m)startMock();
+  else if(b.dataset.t)start("practice",b.dataset.t,b.dataset.t==="ALL"?50:20);
+  else if(b.dataset.h)home();
+  else if(b.dataset.k!==undefined){S.ans[S.i]=S.qs[S.i].o[+b.dataset.k];quiz()}
+  else if(b.id==="nx"){if(S.i+1===S.qs.length)result();else{S.i++;quiz()}}});
+home();
+</script></body></html>
